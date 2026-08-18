@@ -1,0 +1,144 @@
+:root {
+  color-scheme: light dark;
+  --accent: #ff4655;
+  --bg: #0f1923;
+  --fg: #ece8e1;
+  --border: #2a3947;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 320px;
+  padding: 16px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+header h1 {
+  font-size: 15px;
+  margin: 0 0 12px;
+  color: var(--accent);
+}
+
+.notice {
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.notice-warn {
+  background: rgba(255, 70, 85, 0.15);
+  border: 1px solid var(--accent);
+}
+
+.notice-detail code {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hint {
+  font-weight: 400;
+  opacity: 0.65;
+  font-size: 11px;
+  margin: -4px 0 0;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #17242f;
+  color: var(--fg);
+  font-size: 13px;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  gap: 16px;
+}
+
+legend {
+  font-size: 11px;
+  padding: 0 4px;
+  opacity: 0.8;
+}
+
+.radio {
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+
+button {
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button#copy-button {
+  background: #2a3947;
+}
+
+.status {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #17242f;
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.fallback {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fallback textarea {
+  width: 100%;
+  height: 140px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #17242f;
+  color: var(--fg);
+}

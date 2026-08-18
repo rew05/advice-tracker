@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valorant Tracker AI Analyst</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Valorant Tracker AI Analyst</h1>
+  </header>
+
+  <section id="tab-check" class="notice notice-warn" hidden>
+    <p>tracker.gg の試合ページを開いた状態で、このポップアップを開き直してください。</p>
+    <p class="notice-detail">例: <code>tracker.gg/valorant/profile/riot/Name%23TAG/overview</code></p>
+  </section>
+
+  <form id="analysis-form">
+    <label for="riot-id">Riot ID <span class="hint">(パターン①で自分の行の特定に使用)</span></label>
+    <input type="text" id="riot-id" name="riotId" placeholder="Name#TAG" autocomplete="off" />
+
+    <fieldset>
+      <legend>連携先AI</legend>
+      <label class="radio">
+        <input type="radio" name="aiService" value="chatgpt" checked />
+        ChatGPT
+      </label>
+      <label class="radio">
+        <input type="radio" name="aiService" value="gemini" />
+        Gemini
+      </label>
+    </fieldset>
+
+    <label for="pattern">分析パターン</label>
+    <select id="pattern" name="pattern">
+      <option value="pattern_1">① 1マッチ深掘り分析</option>
+      <option value="pattern_2">② 直近マッチ概況分析</option>
+      <option value="pattern_3">③ マップ特化分析</option>
+    </select>
+    <p id="pattern-hint" class="hint"></p>
+
+    <button type="submit" id="run-button">解析実行</button>
+  </form>
+
+  <section id="status" class="status" hidden>
+    <p id="status-text"></p>
+  </section>
+
+  <section id="fallback" class="fallback" hidden>
+    <p>入力欄の自動検出に失敗しました。以下のプロンプトを手動でコピー&貼り付けしてください。</p>
+    <textarea id="fallback-text" readonly></textarea>
+    <button type="button" id="copy-button">コピー</button>
+  </section>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
